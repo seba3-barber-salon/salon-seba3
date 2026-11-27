@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -7,506 +6,239 @@
 <title>صالون الحلاق</title>
 <style>
   :root {
-    --bg: #0f1115;
-    --card: #181b22;
-    --card-2: #20242e;
-    --text: #f3f4f6;
-    --muted: #9ca3af;
+    --bg: #0a0c10;
+    --bg-grad: radial-gradient(circle at top, rgba(245, 158, 11, 0.12), transparent 46%),
+               radial-gradient(circle at 85% 15%, rgba(217, 119, 6, 0.07), transparent 35%);
+    --card: #121620;
+    --card-2: #181e2b;
+    --card-hover: #1f2738;
+    --text: #f8fafc;
+    --muted: #94a3b8;
     --accent: #f59e0b;
-    --accent-2: #d97706;
-    --border: #2b303c;
+    --accent-bright: #fbbf24;
+    --accent-soft: rgba(245, 158, 11, 0.14);
+    --border: rgba(148, 163, 184, 0.16);
+    --border-strong: rgba(245, 158, 11, 0.48);
     --ok: #10b981;
+    --ok-soft: rgba(16, 185, 129, 0.14);
     --err: #ef4444;
+    --err-soft: rgba(239, 68, 68, 0.14);
+    --warn: #eab308;
+    --warn-soft: rgba(234, 179, 8, 0.14);
+    --radius: 16px;
+    --radius-sm: 11px;
+    --shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
+    background: var(--bg-grad), var(--bg);
     color: var(--text);
     min-height: 100vh;
-    padding: 20px 14px 48px;
+    padding: 26px 14px 58px;
+    line-height: 1.55;
   }
   .wrap {
-    max-width: 720px;
+    max-width: 780px;
     margin: 0 auto;
   }
   h1, h2, h3 {
-    margin: 0 0 12px;
+    margin: 0;
     font-weight: 700;
+    letter-spacing: -0.01em;
   }
-  .muted { color: var(--muted); font-size: 14px; }
+  .muted {
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+  .brand-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 16px 18px;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(18, 22, 32, 0.95));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+  }
+  .brand-mark {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: var(--accent-soft);
+    border: 1px solid var(--border-strong);
+    color: var(--accent-bright);
+    flex-shrink: 0;
+  }
+  .brand-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+  .pill {
+    font-size: 11.5px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    color: var(--accent-bright);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .ig-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    color: var(--accent-bright);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .ig-link:hover { text-decoration: underline; }
   .card {
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 16px;
+    border-radius: var(--radius);
+    padding: 18px;
     margin-bottom: 14px;
+    box-shadow: var(--shadow);
   }
-  .grid-3 {
+  .step-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--accent-bright);
+    margin-bottom: 12px;
+  }
+  .grid-srv {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 11px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
     gap: 10px;
   }
-  .srv-btn, button, input, select {
-    font-family: inherit;
-    color: var(--text);
+  @media (max-width: 520px) {
+    .grid-2 { grid-template-columns: 1fr; }
   }
-  .srv-btn {
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 14px 0;
+  }
+  @media (max-width: 520px) {
+    .stats-grid { grid-template-columns: 1fr; }
+  }
+  .stat-box {
     background: var(--card-2);
     border: 1px solid var(--border);
     border-radius: 12px;
+    padding: 12px;
+  }
+  .stat-val {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--accent-bright);
+    margin-top: 2px;
+  }
+  .day-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 11px;
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    margin-top: 8px;
+    font-size: 13.5px;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+  }
+  .gallery-item {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .gallery-cap {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    padding: 6px 9px;
+    background: linear-gradient(transparent, rgba(10, 12, 16, 0.88));
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .srv-btn, .loc-btn, button, input, select {
+    font-family: inherit;
+    color: var(--text);
+  }
+  .srv-btn, .loc-btn {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 13px;
     padding: 14px 12px;
     text-align: center;
     cursor: pointer;
-    transition: .15s;
+    transition: transform .15s ease, border-color .15s ease, background .15s ease;
   }
-  .srv-btn.active {
+  .srv-btn:hover, .loc-btn:hover {
+    border-color: rgba(245, 158, 11, 0.38);
+    background: var(--card-hover);
+    transform: translateY(-1px);
+  }
+  .srv-btn.active, .loc-btn.active {
     border-color: var(--accent);
-    background: rgba(245, 158, 11, 0.14);
+    background: var(--accent-soft);
+    box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.28);
   }
-  button {
-    background: var(--accent);
-    color: #111;
-    border: none;
-    border-radius: 10px;
-    padding: 10px 16px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  button.secondary {
-    background: var(--card-2);
-    color: var(--text);
-    border: 1px solid var(--border);
-  }
-  input, select {
-    width: 100%;
-    background: var(--card-2);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 12px;
+  .srv-price {
     margin-top: 6px;
-  }
-  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-  .slots { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-  .slot {
-    padding: 8px 12px;
-    border-radius: 9px;
-    border: 1px solid var(--border);
-    background: var(--card-2);
-    cursor: pointer;
-    font-size: 14px;
-  }
-  .slot.active {
-    background: var(--accent);
-    color: #111;
-    border-color: var(--accent);
+    font-size: 13px;
+    color: var(--accent-bright);
     font-weight: 700;
   }
-  .slot:disabled { opacity: .35; cursor: not-allowed; }
-  .msg-ok { color: var(--ok); font-weight: 600; margin-top: 10px; }
-  .msg-err { color: var(--err); font-weight: 600; margin-top: 10px; }
-  .footer-admin {
-    text-align: center;
-    margin-top: 28px;
-  }
-  .footer-admin a {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 12px;
-    opacity: .6;
-  }
-</style>
-</head>
-<body>
-<div class="wrap" id="app">جاري التحميل...</div>
+  .section-box {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 13px;
+    background: rgba(245, 158, 11, 0.05);
+    border: 1px solid rgba(245, 158, 11, 0.
 
-<script>
-const SB_URL = 'https://ymfulgbmkahlqsegcqmd.supabase.co';
-const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InltZnVsZ2Jta2FobHFzZWdjcW1kIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE4MjI3MzMsImV4cCI6MjA4NzM5ODczM30.tN8rB3oV3E7O6q0_W_8dT6xM6lK9pQ2vR4sY7zA1bC0';
-
-let PIN = sessionStorage.getItem('barber_pin') || '';
-let pubData = {
-  shop_name: 'صالون الحلاق',
-  whatsapp: '',
-  slot_minutes: 30,
-  services: [
-    { id: 'coupe', name: 'الحلاقة (Coupe)', price: 40, duration: 30 },
-    { id: 'barbe', name: 'اللحية (Barbe)', price: 20, duration: 30 },
-    { id: 'pack', name: 'حلاقة + لحية (Pack)', price: 55, duration: 60 }
-  ]
-};
-
-const app = document.getElementById('app');
-
-function isAdminRoute() {
-  const hash = (location.hash || '').toLowerCase();
-  const params = new URLSearchParams(location.search);
-  return hash === '#admin' || hash.startsWith('#admin') || params.get('admin') === '1';
-}
-
-async function rpc(fn, body = {}) {
-  const headers = {
-    'Content-Type': 'application/json',
-    'apikey': SB_KEY,
-    'Authorization': 'Bearer ' + SB_KEY
-  };
-  if (fn === 'admin' && PIN) {
-    headers['x-admin-pin'] = PIN;
-  }
-  const res = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, {
-    method: 'POST',
-    headers,
-    body: JSON.stringify(body)
-  });
-  const text = await res.text();
-  let data = null;
-  try { data = text ? JSON.parse(text) : null; } catch { data = text; }
-  if (!res.ok) {
-    throw new Error((data && data.message) || text || ('HTTP ' + res.status));
-  }
-  return data;
-}
-
-async function loadPub() {
-  try {
-    const d = await rpc('pub');
-    if (d && typeof d === 'object') {
-      pubData = { ...pubData, ...d };
-      if (Array.isArray(d.services) && d.services.length) {
-        pubData.services = d.services;
-      }
-    }
-  } catch (e) {
-    console.warn('pub fallback:', e.message);
-  }
-}
-
-function login(errMsg = '') {
-  app.innerHTML = `
-    <div class="card">
-      <h2>🔐 لوحة الحلاق</h2>
-      <p class="muted">أدخل رمز PIN للدخول إلى إدارة المواعيد والإعدادات.</p>
-      <label class="muted">رمز PIN</label>
-      <input id="pinInput" type="password" inputmode="numeric" placeholder="أدخل PIN" value="${PIN}" />
-      <div class="row" style="margin-top:12px;">
-        <button id="loginBtn">دخول</button>
-        <button class="secondary" id="backClientBtn">واجهة الزبناء</button>
-      </div>
-      ${errMsg ? `<div class="msg-err">${errMsg}</div>` : ''}
-    </div>
-  `;
-
-  document.getElementById('loginBtn').onclick = async () => {
-    const val = document.getElementById('pinInput').value.trim();
-    if (!val) {
-      login('المرجو إدخال رمز PIN.');
-      return;
-    }
-    PIN = val;
-    sessionStorage.setItem('barber_pin', PIN);
-    try {
-      await rpc('admin', { action: 'ping', pin: PIN });
-      enter();
-    } catch (e) {
-      PIN = '';
-      sessionStorage.removeItem('barber_pin');
-      login('PIN غالط أو تعذّر التحقق: ' + e.message);
-    }
-  };
-
-  document.getElementById('backClientBtn').onclick = () => {
-    history.replaceState(null, '', location.pathname);
-    location.hash = '';
-    route();
-  };
-}
-
-async function enter() {
-  app.innerHTML = `
-    <div class="card">
-      <div class="row" style="justify-content:space-between;">
-        <h2>✂️ لوحة الحلاق — ${pubData.shop_name}</h2>
-        <div class="row">
-          <button class="secondary" id="viewClientBtn">الزبناء</button>
-          <button class="secondary" id="logoutBtn">خروج</button>
-        </div>
-      </div>
-      <div class="row" style="margin-top:10px;">
-        <button id="tabToday">📅 اليوم</button>
-        <button class="secondary" id="tabWalkin">➕ Walk-in</button>
-        <button class="secondary" id="tabBlock">⛔ بلوكي</button>
-        <button class="secondary" id="tabSettings">⚙️ إعدادات</button>
-      </div>
-    </div>
-    <div id="adminBody" class="card">جاري تحميل بيانات الإدارة...</div>
-  `;
-
-  document.getElementById('viewClientBtn').onclick = () => {
-    history.replaceState(null, '', location.pathname);
-    location.hash = '';
-    route();
-  };
-
-  document.getElementById('logoutBtn').onclick = () => {
-    PIN = '';
-    sessionStorage.removeItem('barber_pin');
-    login();
-  };
-
-  const bodyEl = document.getElementById('adminBody');
-
-  async function renderToday() {
-    const today = new Date().toISOString().slice(0, 10);
-    bodyEl.innerHTML = `<h3>📅 مواعيد اليوم (${today})</h3><p class="muted">جاري الجلب...</p>`;
-    try {
-      const list = await rpc('admin', { action: 'appointments', pin: PIN, date: today });
-      const items = Array.isArray(list) ? list : (list && list.appointments) || [];
-      if (!items.length) {
-        bodyEl.innerHTML = `<h3>📅 مواعيد اليوم (${today})</h3><p class="muted">لا توجد مواعيد مسجلة اليوم.</p>`;
-        return;
-      }
-      bodyEl.innerHTML = `<h3>📅 مواعيد اليوم (${today})</h3>` + items.map(a => `
-        <div class="card" style="background:var(--card-2);margin-top:10px;">
-          <div><strong>${a.time || ''}</strong> — ${a.client_name || 'زبون'} (${a.service_name || a.service || ''})</div>
-          <div class="muted">الهاتف: ${a.phone || '-'} | الحالة: ${a.status || 'في الانتظار'}</div>
-          <div class="row" style="margin-top:8px;">
-            <button class="secondary" onclick="window.__setStatus('${a.id}','done')">تقضات</button>
-            <button class="secondary" onclick="window.__setStatus('${a.id}','noshow')">ما جاش</button>
-            <button class="secondary" onclick="window.__setStatus('${a.id}','cancelled')">ملغية</button>
-          </div>
-        </div>
-      `).join('');
-    } catch (e) {
-      bodyEl.innerHTML = `<div class="msg-err">خطأ في جلب المواعيد: ${e.message}</div>`;
-    }
-  }
-
-  window.__setStatus = async (id, status) => {
-    try {
-      await rpc('admin', { action: 'set_status', pin: PIN, id, status });
-      renderToday();
-    } catch (e) {
-      alert('تعذر تحديث الحالة: ' + e.message);
-    }
-  };
-
-  function renderWalkin() {
-    const today = new Date().toISOString().slice(0, 10);
-    bodyEl.innerHTML = `
-      <h3>➕ إضافة زبون مباشر (Walk-in)</h3>
-      <label class="muted">الاسم</label>
-      <input id="wName" placeholder="اسم الزبون" />
-      <label class="muted">الهاتف</label>
-      <input id="wPhone" placeholder="06..." />
-      <label class="muted">التاريخ</label>
-      <input id="wDate" type="date" value="${today}" />
-      <label class="muted">الساعة</label>
-      <input id="wTime" type="time" value="10:00" />
-      <button style="margin-top:12px;" id="wSave">حفظ الموعد</button>
-      <div id="wMsg"></div>
-    `;
-    document.getElementById('wSave').onclick = async () => {
-      try {
-        await rpc('admin', {
-          action: 'walkin',
-          pin: PIN,
-          client_name: document.getElementById('wName').value.trim() || 'Walk-in',
-          phone: document.getElementById('wPhone').value.trim(),
-          date: document.getElementById('wDate').value,
-          time: document.getElementById('wTime').value
-        });
-        document.getElementById('wMsg').innerHTML = `<div class="msg-ok">تمت الإضافة بنجاح.</div>`;
-      } catch (e) {
-        document.getElementById('wMsg').innerHTML = `<div class="msg-err">${e.message}</div>`;
-      }
-    };
-  }
-
-  function renderBlock() {
-    const today = new Date().toISOString().slice(0, 10);
-    bodyEl.innerHTML = `
-      <h3>⛔ بلوكي وقت أو يوم</h3>
-      <label class="muted">التاريخ</label>
-      <input id="bDate" type="date" value="${today}" />
-      <label class="muted">الساعة (اتركه فارغا لحظر اليوم كامل)</label>
-      <input id="bTime" type="time" />
-      <button style="margin-top:12px;" id="bSave">تطبيق البلوكاج</button>
-      <div id="bMsg"></div>
-    `;
-    document.getElementById('bSave').onclick = async () => {
-      try {
-        await rpc('admin', {
-          action: 'block',
-          pin: PIN,
-          date: document.getElementById('bDate').value,
-          time: document.getElementById('bTime').value || null
-        });
-        document.getElementById('bMsg').innerHTML = `<div class="msg-ok">تم حفظ البلوكاج.</div>`;
-      } catch (e) {
-        document.getElementById('bMsg').innerHTML = `<div class="msg-err">${e.message}</div>`;
-      }
-    };
-  }
-
-  function renderSettings() {
-    bodyEl.innerHTML = `
-      <h3>⚙️ إعدادات الصالون</h3>
-      <label class="muted">اسم الصالون</label>
-      <input id="sName" value="${pubData.shop_name || ''}" />
-      <label class="muted">رقم واتساب</label>
-      <input id="sWa" value="${pubData.whatsapp || ''}" />
-      <label class="muted">رمز PIN جديد (اختياري)</label>
-      <input id="sPin" type="password" placeholder="اتركه فارغا إذا لم ترد تغييره" />
-      <button style="margin-top:12px;" id="sSave">حفظ الإعدادات</button>
-      <div id="sMsg"></div>
-    `;
-    document.getElementById('sSave').onclick = async () => {
-      try {
-        const payload = {
-          action: 'settings',
-          pin: PIN,
-          shop_name: document.getElementById('sName').value.trim(),
-          whatsapp: document.getElementById('sWa').value.trim()
-        };
-        const newPin = document.getElementById('sPin').value.trim();
-        if (newPin) payload.new_pin = newPin;
-        await rpc('admin', payload);
-        if (newPin) {
-          PIN = newPin;
-          sessionStorage.setItem('barber_pin', PIN);
-        }
-        await loadPub();
-        document.getElementById('sMsg').innerHTML = `<div class="msg-ok">تم حفظ الإعدادات.</div>`;
-      } catch (e) {
-        document.getElementById('sMsg').innerHTML = `<div class="msg-err">${e.message}</div>`;
-      }
-    };
-  }
-
-  document.getElementById('tabToday').onclick = renderToday;
-  document.getElementById('tabWalkin').onclick = renderWalkin;
-  document.getElementById('tabBlock').onclick = renderBlock;
-  document.getElementById('tabSettings').onclick = renderSettings;
-
-  renderToday();
-}
-
-async function client() {
-  await loadPub();
-  let selectedService = pubData.services[0];
-  let selectedSlot = '';
-  const today = new Date().toISOString().slice(0, 10);
-
-  app.innerHTML = `
-    <div class="card">
-      <h2>✂️ ${pubData.shop_name}</h2>
-      <p class="muted">1. اختار الخدمة</p>
-      <div class="grid-3" id="srvList">
-        ${pubData.services.map((s, idx) => `
-          <button type="button" class="srv-btn ${idx === 0 ? 'active' : ''}" data-idx="${idx}">
-            <div><strong>${s.name}</strong></div>
-            <div class="muted">${s.price} درهم • ${s.duration} دقيقة</div>
-          </button>
-        `).join('')}
-      </div>
-    </div>
-
-    <div class="card">
-      <p class="muted">2. اختار التاريخ والوقت</p>
-      <input id="cDate" type="date" value="${today}" />
-      <div class="slots" id="slotList"></div>
-    </div>
-
-    <div class="card">
-      <p class="muted">3. معلوماتك لتأكيد الحجز</p>
-      <label class="muted">الاسم الكامل</label>
-      <input id="cName" placeholder="الاسم" />
-      <label class="muted">رقم الهاتف</label>
-      <input id="cPhone" placeholder="06..." />
-      <button style="margin-top:12px;" id="bookBtn">تأكيد الحجز</button>
-      <div id="cMsg"></div>
-    </div>
-
-    <div class="footer-admin">
-      <a href="#admin" id="adminLink">إدارة</a>
-    </div>
-  `;
-
-  document.querySelectorAll('.srv-btn').forEach(btn => {
-    btn.onclick = () => {
-      document.querySelectorAll('.srv-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      selectedService = pubData.services[Number(btn.dataset.idx)];
-    };
-  });
-
-  const defaultSlots = ['09:00', '09:30', '10:00', '10:30', '11:00', '14:00', '15:00', '16:00', '17:00', '18:00'];
-
-  async function refreshSlots() {
-    const d = document.getElementById('cDate').value;
-    let busy = [];
-    try {
-      const res = await rpc('busy', { date: d });
-      if (Array.isArray(res)) busy = res.map(x => (typeof x === 'string' ? x : x.time));
-    } catch {}
-    const slotBox = document.getElementById('slotList');
-    selectedSlot = '';
-    slotBox.innerHTML = defaultSlots.map(t => {
-      const isBusy = busy.includes(t);
-      return `<button type="button" class="slot" ${isBusy ? 'disabled' : ''} data-t="${t}">${t}</button>`;
-    }).join('');
-    slotBox.querySelectorAll('.slot:not([disabled])').forEach(el => {
-      el.onclick = () => {
-        slotBox.querySelectorAll('.slot').forEach(s => s.classList.remove('active'));
-        el.classList.add('active');
-        selectedSlot = el.dataset.t;
-      };
-    });
-  }
-
-  document.getElementById('cDate').onchange = refreshSlots;
-  refreshSlots();
-
-  document.getElementById('bookBtn').onclick = async () => {
-    const name = document.getElementById('cName').value.trim();
-    const phone = document.getElementById('cPhone').value.trim();
-    const date = document.getElementById('cDate').value;
-    const msgBox = document.getElementById('cMsg');
-
-    if (!name || !phone || !selectedSlot) {
-      msgBox.innerHTML = `<div class="msg-err">المرجو اختيار الوقت وإدخال الاسم والهاتف.</div>`;
-      return;
-    }
-
-    try {
-      await rpc('book', {
-        client_name: name,
-        phone,
-        date,
-        time: selectedSlot,
-        service_id: selectedService.id,
-        service_name: selectedService.name,
-        price: selectedService.price
-      });
-      msgBox.innerHTML = `<div class="msg-ok">تم حجز موعدك يوم ${date} على الساعة ${selectedSlot}.</div>`;
-      refreshSlots();
-    } catch (e) {
-      msgBox.innerHTML = `<div class="msg-err">تعذر إتمام الحجز: ${e.message}</div>`;
-    }
-  };
-}
-
-function route() {
-  if (isAdminRoute()) {
-    PIN ? enter() : login();
-  } else {
-    client();
-  }
-}
-
-window.addEventListener('hashchange', route);
-route();
-</script>
-</body>
-</html>
