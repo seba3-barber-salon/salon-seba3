@@ -1,132 +1,256 @@
-ndex.html<!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>حجز</title>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صالون الحلاق</title>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0f1115;--cd:#1a1d24;--tx:#f2f2f2;--mu:#9aa0ab;--ac:#d4a24c;--ok:#3ecf8e;--no:#ef5b5b;--ln:#2a2e38}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,"Segoe UI",Tahoma,sans-serif;padding:16px;max-width:520px;margin-inline:auto}
-h1{font-size:22px;margin:4px 0 12px;color:var(--ac)}h2{font-size:15px;color:var(--mu);margin:20px 0 8px}
-.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
-button,input,select,textarea{font:inherit;color:var(--tx);background:var(--cd);border:1px solid var(--ln);border-radius:10px;padding:10px;width:100%}
-button{cursor:pointer;text-align:center}button.on{border-color:var(--ac);background:#2a2415}button:disabled{opacity:.3;text-decoration:line-through}
-button.p{background:var(--ac);color:#111;font-weight:700;margin-top:12px}small{display:block;color:var(--mu)}
-.card{background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:12px;margin:10px 0}
-.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.row button{flex:1;min-width:70px;padding:7px;font-size:13px}
-.nx{border-color:var(--ac)}.tag{color:var(--ac);font-size:12px}.rev{display:flex;gap:8px}.rev div{flex:1;background:var(--cd);border-radius:12px;padding:10px;text-align:center}
-.rev b{display:block;font-size:20px;color:var(--ok)}input{margin:4px 0}.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs button{padding:8px 4px;font-size:14px}
-a.w{display:block;background:#25d366;color:#062;text-align:center;border-radius:10px;padding:10px;font-weight:700;text-decoration:none;margin-top:10px}
-</style></head><body><div id="app">...</div>
+:root{--bg:#0b0a09;--card:#16130f;--line:#3a2f1a;--gold:#d4af5a;--gold2:#f0d58a;--tx:#f3ece0;--mut:#a89c85;--red:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tajawal,Tahoma,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6}
+#bg{position:fixed;inset:0;z-index:-1;background:#0b0a09 center/cover no-repeat}
+#bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,7,6,.72),rgba(8,7,6,.9))}
+h1,h2,h3{font-family:'Reem Kufi',Tajawal,serif;margin:0}
+h2{color:var(--gold2);font-size:1.5rem;margin-bottom:14px}
+section{max-width:760px;margin:0 auto;padding:26px 16px}
+.hero{text-align:center;padding-top:44px}
+.hero h1{font-size:2.6rem;color:var(--gold2);letter-spacing:.5px}
+.hero p{color:var(--mut);margin:6px 0 18px}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--gold);background:transparent;color:var(--gold2);padding:9px 16px;border-radius:8px;text-decoration:none;display:inline-block}
+.pri{background:var(--gold);color:#1a1405;font-weight:700}
+.dan{border-color:var(--red);color:#ff8a7a}
+.sm{padding:5px 10px;font-size:.85rem}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.card{background:rgba(22,19,15,.92);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.slot,.chip{padding:8px 4px;text-align:center;border:1px solid var(--line);border-radius:8px;background:#100e0b;color:var(--tx);cursor:pointer}
+.slot.on,.chip.on{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:700}
+.slot.off{opacity:.35;text-decoration:line-through}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin:10px 0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.chip{min-width:78px;flex:none}
+input,select,textarea{width:100%;font:inherit;background:#0e0c09;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:9px;margin:4px 0 10px}
+label{font-size:.9rem;color:var(--mut)}
+.warn{background:#2a2108;border:1px solid var(--gold);border-radius:8px;padding:10px;color:var(--gold2);margin:10px 0}
+.price{color:var(--gold2);font-weight:700}
+.pimg{height:90px;display:flex;align-items:center;justify-content:center;font-size:2.4rem;background:#0e0c09;border-radius:8px;margin-bottom:8px;overflow:hidden}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.gal div{position:relative}.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.gal .x{position:absolute;top:4px;left:4px;background:#000a;border-color:var(--red);color:#ff8a7a;padding:2px 8px}
+.badge{position:fixed;bottom:10px;right:10px;font-size:.75rem;background:#000c;border:1px solid var(--line);padding:4px 10px;border-radius:99px;z-index:5}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4caf50;margin-left:5px}
+.off .dot,.badge.offl .dot{background:var(--red)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:20;overflow:auto;padding:14px;display:none}
+.modal.show{display:block}
+.box{max-width:760px;margin:0 auto;background:#120f0b;border:1px solid var(--gold);border-radius:14px;padding:16px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:10px 0 14px}
+.tabs button.on{background:var(--gold);color:#1a1405}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fl{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.stat{font-size:1.5rem;color:var(--gold2);font-family:'Reem Kufi'}
+#qr svg,#qr img{background:#fff;padding:10px;border-radius:10px;max-width:100%}
+.nav{position:sticky;top:0;z-index:6;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;background:rgba(11,10,9,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-family:'Reem Kufi',Tajawal}
+.nav a{color:var(--mut);text-decoration:none;margin-inline-start:14px;font-size:.9rem}.nav a:hover{color:var(--gold2)}
+.nav b{color:var(--gold2);white-space:nowrap}.nav div{overflow-x:auto;white-space:nowrap}
+.stars{color:var(--gold2);letter-spacing:2px}
+#hStat{gap:18px;margin-top:20px;font-size:.9rem;color:var(--mut)}
+.hero{padding-bottom:10px}.card{box-shadow:0 6px 18px rgba(0,0,0,.35)}
+section+section{border-top:1px solid rgba(212,175,90,.12)}
+@media(max-width:480px){.hero h1{font-size:2rem}.two{grid-template-columns:1fr}.nav a{margin-inline-start:9px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="badge" class="badge"><span class="dot"></span><span id="bt">محفوظ محلياً</span></div>
+
+<nav class="nav"><b id="nName"></b><div><a href="#book">الحجز</a><a href="#prodsec">المنتجات</a><a href="#revsec">التقييمات</a><a href="#loc">الموقع</a></div></nav>
+<section class="hero">
+  <h1 id="hName"></h1>
+  <p>حلاقة بموعد محدد، بدون انتظار</p>
+  <div class="row" id="hBtns"></div>
+  <div class="row" id="hStat"></div>
+</section>
+
+<section id="book">
+  <h2>احجز موعدك</h2>
+  <div class="card">
+    <label>الخدمة</label><div id="svcList"></div>
+    <label>اليوم</label><div class="chips" id="days"></div>
+    <label>الساعة المتاحة</label><div class="slots" id="slots"></div>
+    <div id="homeBox" style="display:none"><label>العنوان أو الحي (خدمة Ademisi المنزلية)</label><input id="addr" placeholder="الحي / العنوان"></div>
+    <label>الاسم</label><input id="cName" autocomplete="name">
+    <label>رقم الهاتف</label><input id="cPhone" type="tel" inputmode="tel" autocomplete="tel">
+    <div class="warn">⏰ المرجو الحضور <b>قبل الموعد بـ 10 دقائق</b>. في حال التأخر قد يتم إلغاء أو تأجيل الحجز.</div>
+    <button class="pri" style="width:100%" data-a="confirm">تأكيد الحجز</button>
+  </div>
+</section>
+
+<section id="prodsec"><h2>منتجات التجميل والبروتين</h2><div class="grid" id="prods"></div></section>
+<section id="revsec"><h2>آراء الزبناء</h2><div id="revs"></div>
+<div class="card"><b>اترك تقييمك</b><select id="rs"><option value="5">★★★★★</option><option value="4">★★★★☆</option><option value="3">★★★☆☆</option><option value="2">★★☆☆☆</option><option value="1">★☆☆☆☆</option></select><input id="rn" placeholder="الاسم"><textarea id="rt" rows="2" placeholder="رأيك في الخدمة"></textarea><button class="pri" data-a="rsend">إرسال التقييم عبر واتساب</button></div></section>
+<section><h2>معرض الأعمال</h2><div class="gal" id="gal"></div></section>
+<section id="loc"><h2>موقع الصالون</h2><div class="card" id="locBox"></div></section>
+<section><h2>تواصل معنا</h2><div class="card" id="contact"></div></section>
+<footer style="text-align:center;color:var(--mut);padding:30px 0 60px"><button class="sm" data-a="admin">لوحة الحلاق 🔒</button></footer>
+
+<div class="modal" id="m"><div class="box" id="mb"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
-/* ====== CONFIG ====== */
-const CFG = { URL: 'https://ymfulgbmkahlqsegcqmd.supabase.co', KEY: 'sb_publishable_YSBJfLaBTysOc8Mn28qJbA_CGJeq1hI' };
-/* ==================== */
-const $ = s => document.querySelector(s), app = $('#app');
-const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const rpc = async (f, b) => { const r = await fetch(CFG.URL + '/rest/v1/rpc/' + f, { method: 'POST',
-  headers: { apikey: CFG.KEY, ...(CFG.KEY.startsWith('sb_') ? {} : { Authorization: 'Bearer ' + CFG.KEY }), 'Content-Type': 'application/json' }, body: JSON.stringify(b || {}) });
-  if (!r.ok) throw new Error(r.status); return r.json(); };
+const K='bb_v1',$=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const DEF=()=>({cfg:{name:'صالون الحلاق',email:'',phone:'0606457762',wa:'0606457762',ig:'Sebe3__barber25',pin:'2468',start:'10:30',end:'00:30',dur:40,days:[1,1,1,1,1,0,1],lion:'',lionOn:true,
+tplC:'تأكيد حجزك في {اسم_الصالون}: مرحباً {الاسم}، تم تسجيل موعدك لخدمة ({الخدمة}) يوم {التاريخ} على الساعة {الوقت}. المرجو الحضور قبل الموعد بـ 10 دقائق، وفي حال التأخر قد يتم إلغاء أو تأجيل الحجز. إنستغرام: @{انستغرام}',
+tplR:'تذكير من {اسم_الصالون}: مرحباً {الاسم}، موعدك لخدمة ({الخدمة}) يوم {التاريخ} على الساعة {الوقت}. المرجو الحضور قبل الموعد بـ 10 دقائق، وفي حال التأخر قد يتم إلغاء أو تأجيل الحجز.',
+sbUrl:'',sbKey:'',addr:'',map:'',lat:'',lng:''},
+services:[{id:'s1',n:'حلاقة',p:30,d:40},{id:'s2',n:'لحية',p:15,d:20},{id:'s3',n:'Swan Visag (عناية بالوجه)',p:50,d:30},{id:'s4',n:'Ademisi (خدمة منزلية)',p:null,d:60,home:1}],
+products:[],gallery:[],bookings:[],blocks:{},sales:{},reviews:[]});
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+const d0=DEF();S=Object.assign(d0,S||{});S.cfg=Object.assign(DEF().cfg,S.cfg||{});
+const C=()=>S.cfg;
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){alert('مساحة التخزين ممتلئة: احذف بعض الصور.')}sync()}
+function sync(){const c=C();if(!c.sbUrl||!c.sbKey||!navigator.onLine)return;
+fetch(c.sbUrl.replace(/\/$/,'')+'/rest/v1/app_state',{method:'POST',headers:{apikey:c.sbKey,Authorization:'Bearer '+c.sbKey,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates'},body:JSON.stringify({id:'main',data:S})}).catch(()=>{})}
+function net(){const o=navigator.onLine,b=$('#badge');b.classList.toggle('offl',!o);$('#bt').textContent=o?'متصل · محفوظ محلياً':'بدون إنترنت · محفوظ محلياً'}
+addEventListener('online',()=>{net();sync()});addEventListener('offline',net);
 
-/* ---- Time helpers. Minutes since midnight of the BUSINESS day (00:30 next night = 1470) ---- */
-const OPEN = 630, CLOSE = 1470, BR1 = 840, BR2 = 900;           // 10:30, 00:30, 14:00, 15:00
-const DAYS = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-const addDays = (d, n) => { const x = new Date(d + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
-const dow = d => new Date(d + 'T00:00:00Z').getUTCDay();
-const fm = m => { m %= 1440; return String(m / 60 | 0).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
-const now = () => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Casablanca', hourCycle: 'h23',
-  year: 'numeric', month: 'numeric', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(new Date()).map(x => [x.type, x.value]));
-  let d = `${p.year}-${String(p.month).padStart(2,'0')}-${p.day}`, m = +p.hour * 60 + +p.minute;
-  if (m < 120) { d = addDays(d, -1); m += 1440; }                 // after midnight still belongs to yesterday's shift
-  return { d, m }; };
-const nice = d => `${DAYS[dow(d)]} ${d.slice(8)}/${d.slice(5, 7)}`;
-const phoneIntl = p => { p = String(p).replace(/\D/g, ''); return p.startsWith('0') ? '212' + p.slice(1) : p; };
-/* Valid slots for a day: [[minute, available?]] (lunch break hidden, booked/blocked/past disabled) */
-function slots(d, dur, busy, step) { const n = now(), o = [];
-  for (let m = OPEN; m + dur <= CLOSE; m += step) {
-    if (m < BR2 && m + dur > BR1) continue;
-    const free = !busy.some(([b, l]) => m < b + l && b < m + dur) && !(d === n.d && m <= n.m);
-    o.push([m, free]); } return o; }
+const wn=n=>{let d=String(n||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);else if(d.startsWith('0'))d='212'+d.slice(1);return d};
+const waLink=(n,t)=>'https://wa.me/'+wn(n)+'?text='+encodeURIComponent(t);
+const tm=s=>{const[a,b]=s.split(':').map(Number);return a*60+b};
+const fm=m=>pad(Math.floor(m/60)%24)+':'+pad(m%60);
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const AR=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const fill=(t,b)=>t.replace(/{اسم_الصالون}/g,C().name).replace(/{الاسم}/g,b.name).replace(/{الخدمة}/g,b.svc).replace(/{التاريخ}/g,b.date).replace(/{الوقت}/g,b.time).replace(/{انستغرام}/g,C().ig.replace('@',''));
+const svc=id=>S.services.find(s=>s.id===id);
+const priceTxt=s=>s.p==null?'سعر مفتوح':s.p+' درهم';
 
-/* ============================ CLIENT BOOKING ============================ */
-const S = { svc: null, d: null, m: null, busy: [] };
-async function client() {
-  try { S.set = await rpc('pub'); } catch { app.innerHTML = '<p>وقع مشكل فالاتصال، عاود من بعد.</p>'; return; }
-  document.title = S.set.name; draw(); }
-function draw() {
-  const s = S.set, n = now(), v = s.services[S.svc];
-  let h = `<h1>✂️ ${esc(s.name)}</h1><h2>1. اختار الخدمة</h2><div class="g">` + s.services.map((x, i) =>
-    `<button class="${S.svc === i ? 'on' : ''}" onclick="pick('svc',${i})"><b>${esc(x.n)}</b><small>${x.p} درهم · ${x.d} دقيقة</small></button>`).join('') + '</div>';
-  if (v) { h += '<h2>2. اختار النهار</h2><div class="g">';
-    for (let i = 0; i < 14; i++) { const d = addDays(n.d, i);
-      h += `<button class="${S.d === d ? 'on' : ''}" ${dow(d) === 5 ? 'disabled' : ''} onclick="pick('d','${d}')">${nice(d)}${dow(d) === 5 ? '<small>مسدود</small>' : ''}</button>`; }
-    h += '</div>'; }
-  if (v && S.d) { const sl = slots(S.d, v.d, S.busy, s.slot);
-    h += '<h2>3. اختار الوقت</h2><div class="g">' + sl.map(([m, f]) => `<button class="${S.m === m ? 'on' : ''}" ${f ? '' : 'disabled'} onclick="pick('m',${m})">${fm(m)}</button>`).join('') + '</div>';
-    if (!sl.some(x => x[1])) h += '<p>ما بقا حتى وقت فهاد النهار، جرب نهار آخر.</p>'; }
-  if (v && S.d && S.m != null) h += `<h2>4. معلوماتك</h2><input id="nm" placeholder="السمية" autocomplete="name"><input id="ph" type="tel" placeholder="رقم الهاتف (06...)" autocomplete="tel">
-    <button class="p" onclick="go()">✅ أكد الحجز</button>`;
-  app.innerHTML = h; }
-async function pick(k, val) {
-  if (k === 'svc') { S.svc = val; S.m = null; } if (k === 'm') S.m = val;
-  if (k === 'd') { S.d = val; S.m = null; try { S.busy = await rpc('busy', { p_d: val }); } catch { alert('وقع مشكل، عاود'); } }
-  draw(); }
-async function go() {
-  const nm = $('#nm').value.trim(), ph = $('#ph').value.trim(), v = S.set.services[S.svc];
-  if (nm.length < 2 || ph.replace(/\D/g, '').length < 9) return alert('عافاك دخل السمية ورقم هاتف صحيح');
-  try { const ok = await rpc('book', { p_d: S.d, p_m: S.m, p_dur: v.d, p_name: nm, p_phone: ph, p_service: v.n, p_price: v.p });
-    if (!ok) { alert('سمح لينا، هاد الوقت تحجز دابا. اختار وقت آخر'); S.m = null; S.busy = await rpc('busy', { p_d: S.d }); return draw(); }
-    const msg = `السلام عليكم 👋\nبغيت نأكد الحجز:\n👤 السمية: ${nm}\n📞 الهاتف: ${ph}\n✂️ الخدمة: ${v.n}\n💰 الثمن: ${v.p} درهم\n📅 النهار: ${nice(S.d)}\n⏰ الوقت: ${fm(S.m)}`;
-    const url = `https://wa.me/${S.set.wa}?text=${encodeURIComponent(msg)}`;
-    app.innerHTML = `<h1>🎫 الحجز تأكد!</h1><div class="card"><b>${esc(nm)}</b><br>${esc(v.n)} · ${v.p} درهم<br>📅 ${nice(S.d)}<br>⏰ <b>${fm(S.m)}</b><small>جي 5 دقايق قبل الوقت. شكرا!</small></div>
-      <a class="w" href="${url}" target="_blank">📲 صيفط التأكيد فواتساب</a>`;
-    window.open(url, '_blank');
-  } catch { alert('وقع مشكل، عاود المحاولة'); } }
+function allSlots(){const c=C();const a=tm(c.start);let e=tm(c.end);if(e<=a)e+=1440;const d=Math.max(5,+c.dur||40),r=[];for(let t=a;t+d<=e;t+=d)r.push(fm(t));return r}
+function slotsFor(date){const dt=new Date(date+'T00:00');if(!C().days[dt.getDay()])return[];
+const bk=S.bookings.filter(b=>b.date===date).map(b=>b.time),bl=S.blocks[date]||[];
+const a=tm(C().start);let list=allSlots().filter(t=>!bk.includes(t)&&!bl.includes(t));
+if(date===ymd(new Date())){const n=new Date(),nm=n.getHours()*60+n.getMinutes();list=list.filter(t=>{let m=tm(t);if(m<a)m+=1440;return m>nm})}return list}
 
-/* ============================ BARBER DASHBOARD ============================ */
-let PIN = sessionStorage.pin || '', A = { d: null, tab: 'day', list: [], blocks: [], set: null };
-const adm = (op, a) => rpc('admin', { p_pin: PIN, p_op: op, a: a || {} });
-const ST = { pending: 'في الانتظار', done: 'تقضات', noshow: 'ما جاش', cancel: 'ملغية' };
-function login(err) { app.innerHTML = `<h1>🔐 لوحة الحلاق</h1>${err ? '<p style="color:var(--no)">PIN غالط</p>' : ''}<input id="pin" type="password" inputmode="numeric" placeholder="PIN"><button class="p" onclick="PIN=$('#pin').value;enter()">دخول</button>`; }
-async function enter() { try { const r = await adm('settings'); if (r.err) return login(1); sessionStorage.pin = PIN; A.set = r; A.d = A.d || now().d; load(); } catch { login(1); } }
-async function load() { const f = A.d.slice(0, 8) + '01', t = new Date(Date.UTC(+A.d.slice(0, 4), +A.d.slice(5, 7), 0)).toISOString().slice(0, 10);
-  [A.list, A.blocks] = await Promise.all([adm('list', { f, t }), adm('blocks', { f: now().d })]); view(); }
-const sum = l => l.reduce((a, x) => a + x.price, 0);
-function view() {
-  const day = A.list.filter(x => x.d === A.d), n = now(), done = x => x.status === 'done';
-  const nextId = A.d === n.d ? (day.find(x => x.status === 'pending' && x.m + x.dur > n.m) || {}).id : null;
-  let h = `<h1>✂️ ${esc(A.set.salon_name)}</h1><div class="tabs">` + [['day', '📅 اليوم'], ['add', '➕ Walk-in'], ['blk', '⛔ بلوكي'], ['set', '⚙️ إعدادات']].map(([k, l]) => `<button class="${A.tab === k ? 'on' : ''}" onclick="A.tab='${k}';view()">${l}</button>`).join('') + '</div>';
-  if (A.tab === 'day') {
-    h += `<input type="date" value="${A.d}" onchange="A.d=this.value;load()"><div class="rev"><div>مدخول اليوم<b>${sum(day.filter(done))} د</b><small>متوقع: ${sum(day.filter(x => x.status === 'pending'))} د</small></div>
-      <div>مدخول الشهر<b>${sum(A.list.filter(done))} د</b></div></div>`;
-    h += day.length ? day.map(x => `<div class="card ${x.id === nextId ? 'nx' : ''}">${x.id === nextId ? '<span class="tag">⬅ الموالي</span>' : ''}
-      <b>${fm(x.m)}</b> · ${esc(x.name)} ${x.src === 'walkin' ? '🚶' : ''}<small>${esc(x.service)} · ${x.price} د ${x.phone ? '· ' + esc(x.phone) : ''}</small>
-      <div class="row">${Object.keys(ST).map(k => `<button class="${x.status === k ? 'on' : ''}" onclick="setSt(${x.id},'${k}')">${ST[k]}</button>`).join('')}
-      ${x.phone ? `<button onclick="remind(${x.id})">📲 فكّرو</button>` : ''}</div></div>`).join('') : '<p>ما كاين حتى موعد فهاد النهار.</p>'; }
-  if (A.tab === 'add') { const bz = busyOf(A.d), v = A.set.services;
-    h += `<h2>زبون Walk-in (${nice(A.d)})</h2><select id="ws">${v.map((x, i) => `<option value="${i}">${esc(x.n)} - ${x.p} د</option>`).join('')}</select>
-      <select id="wt">${slots(A.d, A.set.slot, bz, A.set.slot).filter(x => x[1]).map(([m]) => `<option value="${m}">${fm(m)}</option>`).join('')}</select>
-      <input id="wn" placeholder="السمية (اختياري)"><button class="p" onclick="walkin()">زيد الزبون</button>`; }
-  if (A.tab === 'blk') h += `<h2>بلوكي وقت أو نهار</h2><input type="date" id="bd" value="${A.d}"><select id="bt"><option value="">النهار كامل</option>
-      ${slots('x', A.set.slot, [], A.set.slot).map(([m]) => `<option value="${m}">${fm(m)}</option>`).join('')}</select><button class="p" onclick="block()">بلوكي</button><h2>البلوكات</h2>
-      ${A.blocks.map(b => `<div class="card">${nice(b.d)} · ${b.m == null ? 'النهار كامل' : fm(b.m)}<button onclick="unblock(${b.id})" style="margin-top:6px">حيّد</button></div>`).join('') || '<p>ما كاين والو.</p>'}`;
-  if (A.tab === 'set') { const s = A.set; h += `<h2>إعدادات</h2><input id="sn" value="${esc(s.salon_name)}" placeholder="سمية الصالون"><input id="sw" value="${esc(s.whatsapp)}" placeholder="واتساب (212...)" inputmode="numeric">
-      <input id="sp" placeholder="PIN جديد (خليه خاوي باش ما يتبدلش)" inputmode="numeric"><input id="sl" type="number" value="${s.slot}" placeholder="مدة الموعد بالدقايق">
-      <small>الخدمات: سطر لكل خدمة (السمية|الثمن|المدة)</small><textarea id="sv" rows="5">${s.services.map(x => `${x.n}|${x.p}|${x.d}`).join('\n')}</textarea><button class="p" onclick="save()">حفظ</button>`; }
-  app.innerHTML = h; }
-const busyOf = d => [...A.list.filter(x => x.d === d && ['pending', 'done'].includes(x.status)).map(x => [x.m, x.dur]), ...A.blocks.filter(b => b.d === d).map(b => b.m == null ? [0, 2000] : [b.m, b.dur])];
-async function setSt(id, s) { await adm('status', { id, s }); load(); }
-function remind(id) { const x = A.list.find(y => y.id === id);
-  const t = `السلام ${x.name} 👋 غير باش نفكرك، الدور ديالك عند ${A.set.salon_name} قريب (من بعد حوالي 30 دقيقة) على الساعة ${fm(x.m)}. عافاك كون حاضر. شكرا! ✂️`;
-  window.open(`https://wa.me/${phoneIntl(x.phone)}?text=${encodeURIComponent(t)}`, '_blank'); }
-async function walkin() { const v = A.set.services[$('#ws').value], m = +$('#wt').value; if (isNaN(m)) return alert('ما كاين حتى وقت خاوي');
-  const r = await adm('walkin', { d: A.d, m, dur: v.d, name: $('#wn').value.trim() || 'زبون', service: v.n, price: v.p });
-  if (r.err) alert('هاد الوقت ماشي خاوي'); A.tab = 'day'; load(); }
-async function block() { const m = $('#bt').value; await adm('block', { d: $('#bd').value, m: m === '' ? null : +m }); load(); }
-async function unblock(id) { await adm('unblock', { id }); load(); }
-async function save() {
-  const services = $('#sv').value.split('\n').map(l => l.split('|')).filter(p => p[0].trim()).map(p => ({ n: p[0].trim(), p: +p[1] || 0, d: +p[2] || 30 }));
-  const a = { name: $('#sn').value, wa: phoneIntl($('#sw').value), pin: $('#sp').value, slot: +$('#sl').value || 30, services };
-  await adm('save', a); if (a.pin) { PIN = a.pin; sessionStorage.pin = PIN; } A.set = await adm('settings'); alert('تحفظات ✅'); view(); }
+let B={date:ymd(new Date()),time:'',svc:'s1'};
+function lion(){let p='';for(let i=0;i<28;i++){const a=i/28*6.283,b=(i+.5)/28*6.283,c=(i+1)/28*6.283,R=170,r=120;p+=`M${200+r*Math.cos(a)} ${200+r*Math.sin(a)}L${200+R*Math.cos(b)} ${200+R*Math.sin(b)}L${200+r*Math.cos(c)} ${200+r*Math.sin(c)}`}
+return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#0b0a09"/><g fill="none" stroke="#d4af5a" stroke-width="3" opacity=".6"><path d="${p}Z"/><circle cx="200" cy="200" r="100"/><path d="M150 170l25 10M250 170l-25 10M185 240h30l-15 15zM200 220v20M200 255q-25 25-45 10M200 255q25 25 45 10"/><circle cx="165" cy="185" r="6"/><circle cx="235" cy="185" r="6"/></g></svg>`)}
+function paint(){const c=C();$('#bg').style.backgroundImage=c.lionOn?`url("${c.lion||lion()}")`:'none';document.title=c.name;
+$('#hName').textContent='🦁 '+c.name;
+const ig='https://instagram.com/'+c.ig.replace('@','');
+$('#hBtns').innerHTML=`<a class="btn pri" href="#book">احجز الآن</a><a class="btn" href="tel:${esc(c.phone)}">📞 اتصال</a><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${wn(c.wa)}">WhatsApp</a><a class="btn" target="_blank" rel="noopener" href="${ig}">Instagram</a><button data-a="qr">QR Code</button>`;
+$('#contact').innerHTML=`<p>📞 <a href="tel:${esc(c.phone)}" style="color:var(--gold2)">${esc(c.phone)}</a></p><p>💬 <a href="https://wa.me/${wn(c.wa)}" style="color:var(--gold2)">WhatsApp Business: ${esc(c.wa)}</a></p>${c.email?`<p>✉️ <a href="mailto:${esc(c.email)}" style="color:var(--gold2)">${esc(c.email)}</a></p>`:''}<p>📷 <a href="${ig}" target="_blank" rel="noopener" style="color:var(--gold2)">@${esc(c.ig.replace('@',''))}</a></p><p style="color:var(--mut)">ساعات العمل: ${esc(c.start)} – ${esc(c.end)} · مدة الحلاقة ${c.dur} دقيقة</p>`;
+$('#svcList').innerHTML=S.services.map(s=>`<label class="card" style="display:flex;gap:10px;align-items:center;cursor:pointer;margin:4px 0 8px;color:var(--tx)"><input type="radio" name="sv" value="${s.id}" ${B.svc===s.id?'checked':''} style="width:auto;margin:0"><span style="flex:1">${esc(s.n)}${s.home?' <small style="color:var(--mut)">· نذهب إليك في المنزل</small>':''}</span><span class="price">${priceTxt(s)}</span></label>`).join('');
+$('#homeBox').style.display=(svc(B.svc)||{}).home?'block':'none';
+const dys=[];for(let i=0;i<14;i++){const d=new Date();d.setDate(d.getDate()+i);dys.push(d)}
+$('#days').innerHTML=dys.map(d=>{const v=ymd(d);return`<div class="chip ${B.date===v?'on':''}" data-a="day" data-v="${v}">${AR[d.getDay()]}<br><small>${pad(d.getDate())}/${pad(d.getMonth()+1)}</small></div>`}).join('');
+const sl=slotsFor(B.date);if(!sl.includes(B.time))B.time='';
+$('#slots').innerHTML=sl.length?sl.map(t=>`<div class="slot ${B.time===t?'on':''}" data-a="slot" data-v="${t}">${t}</div>`).join(''):'<div style="grid-column:1/-1;color:var(--mut)">لا توجد مواعيد متاحة في هذا اليوم.</div>';
+$('#prods').innerHTML=S.products.length?S.products.map(p=>`<div class="card"><div class="pimg">${p.img?`<img src="${esc(p.img)}" style="height:100%">`:(p.c==='prot'?'💪':'🧴')}</div><small style="color:var(--gold)">${p.c==='prot'?'بروتين':'عناية وتجميل'}</small><br><b>${esc(p.n)}</b><div style="color:var(--mut);font-size:.9rem">${esc(p.d)}</div><div class="price">${p.p} درهم <small style="color:var(--mut)">(حسب تسعيرة الحلاق)</small></div><a class="btn sm pri" style="margin-top:8px" target="_blank" rel="noopener" href="${waLink(c.wa,`مرحباً، أريد طلب المنتج: ${p.n} — السعر المحدد من الحلاق: ${p.p} درهم.`)}">اطلب عبر واتساب</a></div>`).join(''):'<p style="color:var(--mut)">ستظهر المنتجات هنا قريباً.</p>';
+$('#gal').innerHTML=S.gallery.length?S.gallery.map(u=>`<div><img loading="lazy" src="${esc(u)}" alt="قصة"></div>`).join(''):'<p style="color:var(--mut)">لا توجد صور بعد.</p>';paint2()}
 
-/* ---- Router: yoursite.com = clients, yoursite.com/#admin = barber ---- */
-location.hash === '#admin' ? (PIN ? enter() : login()) : client();
-</script></body></html>
+function paint2(){const c=C(),R=S.reviews,avg=R.length?R.reduce((a,x)=>a+x.s,0)/R.length:0,st=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+$('#nName').textContent='🦁 '+c.name;
+$('#hStat').innerHTML=(R.length?`<span>⭐ ${avg.toFixed(1)} (${R.length} تقييم)</span>`:'')+`<span>🕒 ${esc(c.start)} – ${esc(c.end)}</span><span>✂️ ${c.dur} دقيقة لكل موعد</span>`;
+$('#revs').innerHTML=R.length?`<div class="card fl"><span class="stat">${avg.toFixed(1)} / 5</span><span class="stars">${st(Math.round(avg))}</span></div>`+R.map(x=>`<div class="card"><div class="fl"><b>${esc(x.n)}</b><span class="stars">${st(x.s)}</span></div><div style="color:var(--mut)">${esc(x.t)}</div></div>`).join(''):'<p style="color:var(--mut)">كن أول من يترك تقييماً.</p>';
+const m=c.map||(c.lat&&c.lng?`https://www.google.com/maps?q=${c.lat},${c.lng}`:'');
+$('#locBox').innerHTML=(c.addr?`<p>📍 ${esc(c.addr)}</p>`:'')+(m?`<a class="btn pri" target="_blank" rel="noopener" href="${esc(m)}">فتح الموقع في الخريطة</a>`:'<p style="color:var(--mut)">سيتم إضافة الموقع قريباً.</p>')}
+function modal(h){$('#mb').innerHTML=h;$('#m').classList.add('show')}
+const close=()=>$('#m').classList.remove('show');
+const xbtn='<button class="sm" data-a="close">إغلاق ✕</button>';
+
+const A={
+close,
+day(b){B.date=b.dataset.v;paint()},
+slot(b){B.time=b.dataset.v;paint()},
+confirm(){const s=svc(B.svc),n=$('#cName').value.trim(),p=$('#cPhone').value.trim(),ad=$('#addr').value.trim();
+if(!s)return alert('اختر الخدمة');if(!B.time)return alert('اختر الساعة');if(!n||p.replace(/\D/g,'').length<8)return alert('أدخل الاسم ورقم هاتف صحيح');
+if(s.home&&!ad)return alert('أدخل عنوان المنزل');
+if(!slotsFor(B.date).includes(B.time)){paint();return alert('هذا الموعد لم يعد متاحاً')}
+const b={id:uid(),name:n,phone:p,svc:s.n,sid:s.id,addr:ad,date:B.date,time:B.time,price:s.p};S.bookings.push(b);save();
+const msg=fill(C().tplC,b)+(s.p!=null?` السعر: ${s.p} درهم.`:'')+(ad?` العنوان: ${ad}.`:'');
+modal(`<h2>شكراً ${esc(n)} 🦁</h2><p>تم تأكيد موعدك:</p><div class="card">${esc(s.n)}<br>📅 ${b.date} · 🕒 ${b.time}${ad?'<br>📍 '+esc(ad):''}<br><span class="price">${priceTxt(s)}</span></div><div class="warn">⏰ المرجو الحضور قبل الموعد بـ 10 دقائق. في حال التأخر قد يتم إلغاء أو تأجيل الحجز.</div><div class="row"><a class="btn pri" target="_blank" rel="noopener" href="${waLink(C().wa,msg)}">إرسال التفاصيل عبر WhatsApp</a><a class="btn" target="_blank" rel="noopener" href="https://instagram.com/${esc(C().ig.replace('@',''))}">Instagram</a>${xbtn}</div>`);
+$('#cName').value=$('#cPhone').value=$('#addr').value='';B.time='';paint()},
+qr(){const u=location.href.split('#')[0];let q='<p style="color:var(--mut)">رمز QR يحتاج اتصالاً بالإنترنت مرة واحدة لتحميل المكتبة. الرابط أسفله يعمل دائماً.</p>';
+try{const o=qrcode(0,'M');o.addData(u);o.make();q=o.createSvgTag(6,2)}catch(e){}
+modal(`<div class="fl"><h2>QR Code للصالون</h2>${xbtn}</div><div id="qr" style="text-align:center">${q}</div><input readonly id="qu" value="${esc(u)}" dir="ltr"><button class="pri" data-a="copy">نسخ الرابط</button>`)},
+copy(){const i=$('#qu');i.select();try{navigator.clipboard.writeText(i.value)}catch(e){document.execCommand('copy')}alert('تم النسخ')},
+admin(){if(S.cfg.pin===''){return adm('book')}modal(`<h2>دخول الحلاق</h2><label>كود PIN</label><input id="pin" type="password" inputmode="numeric" autofocus><div class="row"><button class="pri" data-a="login">دخول</button>${xbtn}</div>`)},
+login(){if($('#pin').value===C().pin)adm('book');else alert('كود غير صحيح')},
+tab(b){adm(b.dataset.v)},
+};
+
+let T='book',AM=new Date().toISOString().slice(0,7),AD=ymd(new Date()),BD=ymd(new Date());
+function adm(t){T=t||T;const tabs=[['book','الأرباح والحجوزات'],['time','الوقت'],['gal','المعرض'],['rev','التقييمات'],['svc','الخدمات'],['prod','المنتجات'],['set','الإعدادات']];
+modal(`<div class="fl"><h2>لوحة الحلاق</h2>${xbtn}</div><div class="tabs">${tabs.map(x=>`<button class="${T===x[0]?'on':''}" data-a="tab" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>${TABS[T]()}`)}
+
+const inp=(l,k,v,t='text')=>`<label>${l}</label><input type="${t}" data-c="${k}" value="${esc(v)}">`;
+const TABS={
+book(){const mb=S.bookings.filter(b=>b.date.startsWith(AM)),db=S.bookings.filter(b=>b.date===AD),sum=a=>a.reduce((x,b)=>x+(+b.price||0),0);
+const by={};mb.forEach(b=>by[b.svc]=(by[b.svc]||0)+(+b.price||0));const ps=+S.sales[AM]||0;
+const list=[...S.bookings].filter(b=>b.date>=BD).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+return`<div class="two"><div><label>الشهر</label><input type="month" id="am" value="${AM}"></div><div><label>اليوم</label><input type="date" id="ad" value="${AD}"></div></div>
+<div class="two"><div class="card">أرباح الشهر<div class="stat">${sum(mb)+ps} د</div></div><div class="card">أرباح اليوم<div class="stat">${sum(db)} د</div></div></div>
+<div class="card"><b>تفصيل الشهر</b>${Object.keys(by).map(k=>`<div class="fl"><span>${esc(k)}</span><span class="price">${by[k]} د</span></div>`).join('')||'<br><small style="color:var(--mut)">لا حجوزات</small>'}<div class="fl"><span>منتجات التجميل (إدخال يدوي)</span><input type="number" style="width:110px" data-sale="${AM}" value="${ps}"></div></div>
+<h3 style="margin:10px 0">الحجوزات من <input type="date" id="bd" value="${BD}" style="width:auto;display:inline"></h3>
+${list.map(b=>`<div class="card"><div class="fl"><b>${esc(b.name)}</b><span>${b.date} · ${b.time}</span></div><div>${esc(b.svc)}${b.addr?' · 📍 '+esc(b.addr):''}</div>
+<div class="fl"><span>السعر:</span><input type="number" style="width:100px" data-bp="${b.id}" value="${b.price??''}" placeholder="د"></div>
+<div class="row" style="justify-content:flex-start"><a class="btn sm" href="tel:${esc(b.phone)}">اتصال</a><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/${wn(b.phone)}">واتساب</a><a class="btn sm pri" target="_blank" rel="noopener" href="${waLink(b.phone,fill(C().tplR,b))}">تذكير 10 د</a><button class="sm dan" data-a="delb" data-v="${b.id}">حذف</button></div></div>`).join('')||'<p style="color:var(--mut)">لا توجد حجوزات.</p>'}`},
+time(){const c=C(),sl=allSlots(),bl=S.blocks[BD]||[];
+return`<div class="two">${inp('بداية العمل','start',c.start,'time')}${inp('نهاية العمل (00:30 = بعد منتصف الليل)','end',c.end,'time')}</div>${inp('المدة بين المواعيد (دقيقة)','dur',c.dur,'number')}
+<label>أيام العمل</label><div class="row" style="justify-content:flex-start">${AR.map((d,i)=>`<div class="chip ${c.days[i]?'on':''}" data-a="wd" data-v="${i}">${d}</div>`).join('')}</div>
+<h3 style="margin:14px 0 6px">حظر ساعات في يوم محدد</h3><input type="date" id="bd" value="${BD}"><div class="slots">${sl.map(t=>`<div class="slot ${bl.includes(t)?'off':''}" data-a="blk" data-v="${t}">${t}</div>`).join('')}</div><small style="color:var(--mut)">المشطوبة محظورة؛ اضغط لفك الحظر.</small>`},
+gal(){return`<label>إضافة صورة من الهاتف</label><input type="file" accept="image/*" id="gf"><label>أو عبر رابط</label><div class="fl"><input id="gu" placeholder="https://..." dir="ltr" style="flex:1"><button class="pri" data-a="gadd">إضافة</button></div><div class="gal">${S.gallery.map((u,i)=>`<div><img src="${esc(u)}"><button class="x sm" data-a="gdel" data-v="${i}">✕</button></div>`).join('')}</div>`},
+svc(){return S.services.map(s=>`<div class="card"><input data-s="${s.id}.n" value="${esc(s.n)}"><div class="two"><div><label>السعر (فارغ = مفتوح)</label><input type="number" data-s="${s.id}.p" value="${s.p??''}"></div><div><label>المدة (دقيقة)</label><input type="number" data-s="${s.id}.d" value="${s.d}"></div></div><label><input type="checkbox" style="width:auto" data-s="${s.id}.home" ${s.home?'checked':''}> خدمة منزلية (تطلب العنوان)</label> <button class="sm dan" data-a="sdel" data-v="${s.id}" style="float:left">حذف</button></div>`).join('')+'<button class="pri" data-a="sadd">+ خدمة جديدة</button>'},
+prod(){return S.products.map(p=>`<div class="card"><small style="color:var(--gold)">${p.c==='prot'?'💪 بروتين':'🧴 عناية'}</small><input data-p="${p.id}.n" value="${esc(p.n)}" placeholder="الاسم"><input data-p="${p.id}.d" value="${esc(p.d)}" placeholder="وصف قصير"><div class="fl"><input type="number" data-p="${p.id}.p" value="${p.p}" style="width:120px"><span>درهم</span><button class="sm dan" data-a="pdel" data-v="${p.id}">حذف</button></div></div>`).join('')+'<button class="pri" data-a="padd" data-v="soin">+ منتج تجميل</button> <button class="pri" data-a="padd" data-v="prot">+ بروتين 💪</button>'},
+rev(){return`<div class="card"><b>إضافة تقييم</b><input id="arn" placeholder="اسم الزبون"><select id="ars">${[5,4,3,2,1].map(n=>`<option value="${n}">${n} ★</option>`).join('')}</select><textarea id="art" rows="2" placeholder="نص التقييم"></textarea><button class="pri sm" data-a="radd">نشر</button></div>`+S.reviews.map(x=>`<div class="card fl"><span><b>${esc(x.n)}</b> · ${x.s}★<br><small>${esc(x.t)}</small></span><button class="sm dan" data-a="rdel" data-v="${x.id}">حذف</button></div>`).join('')+'<small style="color:var(--mut)">التقييمات التي يرسلها الزبناء تصلك على واتساب؛ انشر المناسب منها هنا.</small>'},
+set(){const c=C();return`<div class="two">${inp('اسم الصالون','name',c.name)}${inp('إنستغرام (بدون @)','ig',c.ig)}${inp('Gmail / البريد','email',c.email,'email')}${inp('رقم الهاتف','phone',c.phone,'tel')}${inp('رقم WhatsApp Business','wa',c.wa,'tel')}</div>
+<div class="card"><b>كود PIN</b><input type="password" id="np" placeholder="الكود الجديد" inputmode="numeric"><input type="password" id="np2" placeholder="تأكيد الكود الجديد" inputmode="numeric"><button class="pri sm" data-a="pin">تغيير PIN</button></div>
+<div class="card"><b>خلفية الأسد</b><label><input type="checkbox" style="width:auto" id="lo" ${c.lionOn?'checked':''}> إظهار الخلفية</label>${inp('رابط صورة','lion',c.lion.startsWith('data:')?'':c.lion)}<input type="file" accept="image/*" id="lf"><button class="sm" data-a="lreset">استعادة الأسد الافتراضي</button></div>
+<div class="card"><b>موقع الصالون</b>${inp('العنوان (يظهر للزبناء)','addr',c.addr)}${inp('رابط Google Maps (اختياري)','map',c.map)}<button class="sm pri" data-a="geo">📍 استعمل موقعي الحالي</button>${c.lat?`<small style="color:var(--mut)"> محفوظ: ${c.lat}, ${c.lng}</small>`:''}</div>
+<label>قالب رسالة التأكيد</label><textarea rows="4" data-c="tplC">${esc(c.tplC)}</textarea><label>قالب رسالة التذكير</label><textarea rows="3" data-c="tplR">${esc(c.tplR)}</textarea><small style="color:var(--mut)">المتغيرات: {اسم_الصالون} {الاسم} {الخدمة} {التاريخ} {الوقت} {انستغرام}</small>
+<div class="card"><b>Supabase (اختياري)</b>${inp('Project URL','sbUrl',c.sbUrl)}${inp('anon / publishable key','sbKey',c.sbKey)}<small style="color:var(--mut)">جدول app_state بعمودين: id (text, primary key) و data (jsonb).</small></div>
+<button class="pri" data-a="qr">QR Code للصالون</button> <button class="dan" data-a="reset">إعادة ضبط الإعدادات الافتراضية</button>`}};
+
+Object.assign(A,{
+wd(b){const i=+b.dataset.v;C().days[i]=C().days[i]?0:1;save();paint();adm()},
+blk(b){const t=b.dataset.v,l=S.blocks[BD]=S.blocks[BD]||[],i=l.indexOf(t);i<0?l.push(t):l.splice(i,1);save();paint();adm()},
+delb(b){if(confirm('حذف هذا الحجز؟')){S.bookings=S.bookings.filter(x=>x.id!==b.dataset.v);save();paint();adm()}},
+gadd(){const u=$('#gu').value.trim();if(u){S.gallery.push(u);save();paint();adm()}},
+gdel(b){S.gallery.splice(+b.dataset.v,1);save();paint();adm()},
+sadd(){S.services.push({id:uid(),n:'خدمة جديدة',p:0,d:40});save();paint();adm()},
+sdel(b){if(confirm('حذف الخدمة؟')){S.services=S.services.filter(s=>s.id!==b.dataset.v);if(B.svc===b.dataset.v)B.svc=(S.services[0]||{}).id;save();paint();adm()}},
+padd(b){const pr=b.dataset.v==='prot';S.products.push({id:uid(),n:pr?'بروتين جديد':'منتج جديد',d:'',p:0,c:pr?'prot':'soin'});save();paint();adm()},
+rsend(){const n=$('#rn').value.trim(),t=$('#rt').value.trim(),s=+$('#rs').value;if(!n||!t)return alert('أدخل الاسم والتعليق');window.open(waLink(C().wa,`تقييم جديد من ${n}: ${'★'.repeat(s)} (${s}/5)\n${t}`),'_blank')},
+radd(){const n=$('#arn').value.trim(),t=$('#art').value.trim();if(!n)return alert('أدخل الاسم');S.reviews.push({id:uid(),n,s:+$('#ars').value,t});save();paint();adm()},
+rdel(b){S.reviews=S.reviews.filter(x=>x.id!==b.dataset.v);save();paint();adm()},
+geo(){if(!navigator.geolocation)return alert('الموقع غير مدعوم');navigator.geolocation.getCurrentPosition(q=>{C().lat=+q.coords.latitude.toFixed(6);C().lng=+q.coords.longitude.toFixed(6);C().map='';save();paint();adm();alert('تم حفظ موقع الصالون')},()=>alert('تعذر جلب الموقع، فعّل GPS وأعد المحاولة'),{enableHighAccuracy:true})},
+pdel(b){if(confirm('حذف المنتج؟')){S.products=S.products.filter(s=>s.id!==b.dataset.v);save();paint();adm()}},
+pin(){const a=$('#np').value,b=$('#np2').value;if(a.length<4)return alert('4 أرقام على الأقل');if(a!==b)return alert('التأكيد غير مطابق');C().pin=a;save();alert('تم تغيير PIN')},
+lreset(){C().lion='';C().lionOn=true;save();paint();adm()},
+reset(){if(!confirm('استعادة الخدمات والساعات (10:30–00:30) والمدة (40 دقيقة) وPIN 2468؟'))return;const d=DEF();S.services=d.services;Object.assign(C(),{start:d.cfg.start,end:d.cfg.end,dur:40,pin:'2468',days:d.cfg.days,tplC:d.cfg.tplC,tplR:d.cfg.tplR});
+if(confirm('هل تريد أيضاً حذف الحجوزات والمعرض؟ (إلغاء = الإبقاء عليها)')){S.bookings=[];S.gallery=[];S.blocks={}}save();paint();adm()}
+});
+
+function shrink(file,max,cb){const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.75))};i.src=r.result};r.readAsDataURL(file)}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a])A[b.dataset.a](b)});
+document.addEventListener('change',e=>{const t=e.target;
+if(t.name==='sv'){B.svc=t.value;paint();return}
+if(t.id==='am'){AM=t.value;adm();return}if(t.id==='ad'){AD=t.value;adm();return}if(t.id==='bd'){BD=t.value;adm();return}
+if(t.id==='lo'){C().lionOn=t.checked;save();paint();return}
+if(t.id==='gf'&&t.files[0]){shrink(t.files[0],900,u=>{S.gallery.push(u);save();paint();adm()});return}
+if(t.id==='lf'&&t.files[0]){shrink(t.files[0],1200,u=>{C().lion=u;C().lionOn=true;save();paint();adm()});return}
+const d=t.dataset;
+if(d.c){const v=t.type==='number'?+t.value:t.value;C()[d.c]=v;save();paint();if(d.c==='start'||d.c==='end'||d.c==='dur')adm()}
+else if(d.s||d.p){const[id,k]=(d.s||d.p).split('.'),o=(d.s?S.services:S.products).find(x=>x.id===id);
+o[k]=t.type==='checkbox'?(t.checked?1:0):t.type==='number'?(t.value===''&&k==='p'&&d.s?null:+t.value):t.value;save();paint()}
+else if(d.sale){S.sales[d.sale]=+t.value;save();adm()}
+else if(d.bp){const b=S.bookings.find(x=>x.id===d.bp);b.price=t.value===''?null:+t.value;save();adm()}});
+$('#m').addEventListener('click',e=>{if(e.target.id==='m')close()});
+paint();net();
+</script>
+</body>
+</html>
