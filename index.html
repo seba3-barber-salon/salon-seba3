@@ -1,1 +1,132 @@
+ndex.html<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حجز</title>
+<style>
+:root{--bg:#0f1115;--cd:#1a1d24;--tx:#f2f2f2;--mu:#9aa0ab;--ac:#d4a24c;--ok:#3ecf8e;--no:#ef5b5b;--ln:#2a2e38}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,"Segoe UI",Tahoma,sans-serif;padding:16px;max-width:520px;margin-inline:auto}
+h1{font-size:22px;margin:4px 0 12px;color:var(--ac)}h2{font-size:15px;color:var(--mu);margin:20px 0 8px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+button,input,select,textarea{font:inherit;color:var(--tx);background:var(--cd);border:1px solid var(--ln);border-radius:10px;padding:10px;width:100%}
+button{cursor:pointer;text-align:center}button.on{border-color:var(--ac);background:#2a2415}button:disabled{opacity:.3;text-decoration:line-through}
+button.p{background:var(--ac);color:#111;font-weight:700;margin-top:12px}small{display:block;color:var(--mu)}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:12px;margin:10px 0}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.row button{flex:1;min-width:70px;padding:7px;font-size:13px}
+.nx{border-color:var(--ac)}.tag{color:var(--ac);font-size:12px}.rev{display:flex;gap:8px}.rev div{flex:1;background:var(--cd);border-radius:12px;padding:10px;text-align:center}
+.rev b{display:block;font-size:20px;color:var(--ok)}input{margin:4px 0}.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs button{padding:8px 4px;font-size:14px}
+a.w{display:block;background:#25d366;color:#062;text-align:center;border-radius:10px;padding:10px;font-weight:700;text-decoration:none;margin-top:10px}
+</style></head><body><div id="app">...</div>
+<script>
+/* ====== CONFIG ====== */
+const CFG = { URL: 'https://ymfulgbmkahlqsegcqmd.supabase.co', KEY: 'sb_publishable_YSBJfLaBTysOc8Mn28qJbA_CGJeq1hI' };
+/* ==================== */
+const $ = s => document.querySelector(s), app = $('#app');
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rpc = async (f, b) => { const r = await fetch(CFG.URL + '/rest/v1/rpc/' + f, { method: 'POST',
+  headers: { apikey: CFG.KEY, ...(CFG.KEY.startsWith('sb_') ? {} : { Authorization: 'Bearer ' + CFG.KEY }), 'Content-Type': 'application/json' }, body: JSON.stringify(b || {}) });
+  if (!r.ok) throw new Error(r.status); return r.json(); };
 
+/* ---- Time helpers. Minutes since midnight of the BUSINESS day (00:30 next night = 1470) ---- */
+const OPEN = 630, CLOSE = 1470, BR1 = 840, BR2 = 900;           // 10:30, 00:30, 14:00, 15:00
+const DAYS = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const addDays = (d, n) => { const x = new Date(d + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+const dow = d => new Date(d + 'T00:00:00Z').getUTCDay();
+const fm = m => { m %= 1440; return String(m / 60 | 0).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+const now = () => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Casablanca', hourCycle: 'h23',
+  year: 'numeric', month: 'numeric', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(new Date()).map(x => [x.type, x.value]));
+  let d = `${p.year}-${String(p.month).padStart(2,'0')}-${p.day}`, m = +p.hour * 60 + +p.minute;
+  if (m < 120) { d = addDays(d, -1); m += 1440; }                 // after midnight still belongs to yesterday's shift
+  return { d, m }; };
+const nice = d => `${DAYS[dow(d)]} ${d.slice(8)}/${d.slice(5, 7)}`;
+const phoneIntl = p => { p = String(p).replace(/\D/g, ''); return p.startsWith('0') ? '212' + p.slice(1) : p; };
+/* Valid slots for a day: [[minute, available?]] (lunch break hidden, booked/blocked/past disabled) */
+function slots(d, dur, busy, step) { const n = now(), o = [];
+  for (let m = OPEN; m + dur <= CLOSE; m += step) {
+    if (m < BR2 && m + dur > BR1) continue;
+    const free = !busy.some(([b, l]) => m < b + l && b < m + dur) && !(d === n.d && m <= n.m);
+    o.push([m, free]); } return o; }
+
+/* ============================ CLIENT BOOKING ============================ */
+const S = { svc: null, d: null, m: null, busy: [] };
+async function client() {
+  try { S.set = await rpc('pub'); } catch { app.innerHTML = '<p>وقع مشكل فالاتصال، عاود من بعد.</p>'; return; }
+  document.title = S.set.name; draw(); }
+function draw() {
+  const s = S.set, n = now(), v = s.services[S.svc];
+  let h = `<h1>✂️ ${esc(s.name)}</h1><h2>1. اختار الخدمة</h2><div class="g">` + s.services.map((x, i) =>
+    `<button class="${S.svc === i ? 'on' : ''}" onclick="pick('svc',${i})"><b>${esc(x.n)}</b><small>${x.p} درهم · ${x.d} دقيقة</small></button>`).join('') + '</div>';
+  if (v) { h += '<h2>2. اختار النهار</h2><div class="g">';
+    for (let i = 0; i < 14; i++) { const d = addDays(n.d, i);
+      h += `<button class="${S.d === d ? 'on' : ''}" ${dow(d) === 5 ? 'disabled' : ''} onclick="pick('d','${d}')">${nice(d)}${dow(d) === 5 ? '<small>مسدود</small>' : ''}</button>`; }
+    h += '</div>'; }
+  if (v && S.d) { const sl = slots(S.d, v.d, S.busy, s.slot);
+    h += '<h2>3. اختار الوقت</h2><div class="g">' + sl.map(([m, f]) => `<button class="${S.m === m ? 'on' : ''}" ${f ? '' : 'disabled'} onclick="pick('m',${m})">${fm(m)}</button>`).join('') + '</div>';
+    if (!sl.some(x => x[1])) h += '<p>ما بقا حتى وقت فهاد النهار، جرب نهار آخر.</p>'; }
+  if (v && S.d && S.m != null) h += `<h2>4. معلوماتك</h2><input id="nm" placeholder="السمية" autocomplete="name"><input id="ph" type="tel" placeholder="رقم الهاتف (06...)" autocomplete="tel">
+    <button class="p" onclick="go()">✅ أكد الحجز</button>`;
+  app.innerHTML = h; }
+async function pick(k, val) {
+  if (k === 'svc') { S.svc = val; S.m = null; } if (k === 'm') S.m = val;
+  if (k === 'd') { S.d = val; S.m = null; try { S.busy = await rpc('busy', { p_d: val }); } catch { alert('وقع مشكل، عاود'); } }
+  draw(); }
+async function go() {
+  const nm = $('#nm').value.trim(), ph = $('#ph').value.trim(), v = S.set.services[S.svc];
+  if (nm.length < 2 || ph.replace(/\D/g, '').length < 9) return alert('عافاك دخل السمية ورقم هاتف صحيح');
+  try { const ok = await rpc('book', { p_d: S.d, p_m: S.m, p_dur: v.d, p_name: nm, p_phone: ph, p_service: v.n, p_price: v.p });
+    if (!ok) { alert('سمح لينا، هاد الوقت تحجز دابا. اختار وقت آخر'); S.m = null; S.busy = await rpc('busy', { p_d: S.d }); return draw(); }
+    const msg = `السلام عليكم 👋\nبغيت نأكد الحجز:\n👤 السمية: ${nm}\n📞 الهاتف: ${ph}\n✂️ الخدمة: ${v.n}\n💰 الثمن: ${v.p} درهم\n📅 النهار: ${nice(S.d)}\n⏰ الوقت: ${fm(S.m)}`;
+    const url = `https://wa.me/${S.set.wa}?text=${encodeURIComponent(msg)}`;
+    app.innerHTML = `<h1>🎫 الحجز تأكد!</h1><div class="card"><b>${esc(nm)}</b><br>${esc(v.n)} · ${v.p} درهم<br>📅 ${nice(S.d)}<br>⏰ <b>${fm(S.m)}</b><small>جي 5 دقايق قبل الوقت. شكرا!</small></div>
+      <a class="w" href="${url}" target="_blank">📲 صيفط التأكيد فواتساب</a>`;
+    window.open(url, '_blank');
+  } catch { alert('وقع مشكل، عاود المحاولة'); } }
+
+/* ============================ BARBER DASHBOARD ============================ */
+let PIN = sessionStorage.pin || '', A = { d: null, tab: 'day', list: [], blocks: [], set: null };
+const adm = (op, a) => rpc('admin', { p_pin: PIN, p_op: op, a: a || {} });
+const ST = { pending: 'في الانتظار', done: 'تقضات', noshow: 'ما جاش', cancel: 'ملغية' };
+function login(err) { app.innerHTML = `<h1>🔐 لوحة الحلاق</h1>${err ? '<p style="color:var(--no)">PIN غالط</p>' : ''}<input id="pin" type="password" inputmode="numeric" placeholder="PIN"><button class="p" onclick="PIN=$('#pin').value;enter()">دخول</button>`; }
+async function enter() { try { const r = await adm('settings'); if (r.err) return login(1); sessionStorage.pin = PIN; A.set = r; A.d = A.d || now().d; load(); } catch { login(1); } }
+async function load() { const f = A.d.slice(0, 8) + '01', t = new Date(Date.UTC(+A.d.slice(0, 4), +A.d.slice(5, 7), 0)).toISOString().slice(0, 10);
+  [A.list, A.blocks] = await Promise.all([adm('list', { f, t }), adm('blocks', { f: now().d })]); view(); }
+const sum = l => l.reduce((a, x) => a + x.price, 0);
+function view() {
+  const day = A.list.filter(x => x.d === A.d), n = now(), done = x => x.status === 'done';
+  const nextId = A.d === n.d ? (day.find(x => x.status === 'pending' && x.m + x.dur > n.m) || {}).id : null;
+  let h = `<h1>✂️ ${esc(A.set.salon_name)}</h1><div class="tabs">` + [['day', '📅 اليوم'], ['add', '➕ Walk-in'], ['blk', '⛔ بلوكي'], ['set', '⚙️ إعدادات']].map(([k, l]) => `<button class="${A.tab === k ? 'on' : ''}" onclick="A.tab='${k}';view()">${l}</button>`).join('') + '</div>';
+  if (A.tab === 'day') {
+    h += `<input type="date" value="${A.d}" onchange="A.d=this.value;load()"><div class="rev"><div>مدخول اليوم<b>${sum(day.filter(done))} د</b><small>متوقع: ${sum(day.filter(x => x.status === 'pending'))} د</small></div>
+      <div>مدخول الشهر<b>${sum(A.list.filter(done))} د</b></div></div>`;
+    h += day.length ? day.map(x => `<div class="card ${x.id === nextId ? 'nx' : ''}">${x.id === nextId ? '<span class="tag">⬅ الموالي</span>' : ''}
+      <b>${fm(x.m)}</b> · ${esc(x.name)} ${x.src === 'walkin' ? '🚶' : ''}<small>${esc(x.service)} · ${x.price} د ${x.phone ? '· ' + esc(x.phone) : ''}</small>
+      <div class="row">${Object.keys(ST).map(k => `<button class="${x.status === k ? 'on' : ''}" onclick="setSt(${x.id},'${k}')">${ST[k]}</button>`).join('')}
+      ${x.phone ? `<button onclick="remind(${x.id})">📲 فكّرو</button>` : ''}</div></div>`).join('') : '<p>ما كاين حتى موعد فهاد النهار.</p>'; }
+  if (A.tab === 'add') { const bz = busyOf(A.d), v = A.set.services;
+    h += `<h2>زبون Walk-in (${nice(A.d)})</h2><select id="ws">${v.map((x, i) => `<option value="${i}">${esc(x.n)} - ${x.p} د</option>`).join('')}</select>
+      <select id="wt">${slots(A.d, A.set.slot, bz, A.set.slot).filter(x => x[1]).map(([m]) => `<option value="${m}">${fm(m)}</option>`).join('')}</select>
+      <input id="wn" placeholder="السمية (اختياري)"><button class="p" onclick="walkin()">زيد الزبون</button>`; }
+  if (A.tab === 'blk') h += `<h2>بلوكي وقت أو نهار</h2><input type="date" id="bd" value="${A.d}"><select id="bt"><option value="">النهار كامل</option>
+      ${slots('x', A.set.slot, [], A.set.slot).map(([m]) => `<option value="${m}">${fm(m)}</option>`).join('')}</select><button class="p" onclick="block()">بلوكي</button><h2>البلوكات</h2>
+      ${A.blocks.map(b => `<div class="card">${nice(b.d)} · ${b.m == null ? 'النهار كامل' : fm(b.m)}<button onclick="unblock(${b.id})" style="margin-top:6px">حيّد</button></div>`).join('') || '<p>ما كاين والو.</p>'}`;
+  if (A.tab === 'set') { const s = A.set; h += `<h2>إعدادات</h2><input id="sn" value="${esc(s.salon_name)}" placeholder="سمية الصالون"><input id="sw" value="${esc(s.whatsapp)}" placeholder="واتساب (212...)" inputmode="numeric">
+      <input id="sp" placeholder="PIN جديد (خليه خاوي باش ما يتبدلش)" inputmode="numeric"><input id="sl" type="number" value="${s.slot}" placeholder="مدة الموعد بالدقايق">
+      <small>الخدمات: سطر لكل خدمة (السمية|الثمن|المدة)</small><textarea id="sv" rows="5">${s.services.map(x => `${x.n}|${x.p}|${x.d}`).join('\n')}</textarea><button class="p" onclick="save()">حفظ</button>`; }
+  app.innerHTML = h; }
+const busyOf = d => [...A.list.filter(x => x.d === d && ['pending', 'done'].includes(x.status)).map(x => [x.m, x.dur]), ...A.blocks.filter(b => b.d === d).map(b => b.m == null ? [0, 2000] : [b.m, b.dur])];
+async function setSt(id, s) { await adm('status', { id, s }); load(); }
+function remind(id) { const x = A.list.find(y => y.id === id);
+  const t = `السلام ${x.name} 👋 غير باش نفكرك، الدور ديالك عند ${A.set.salon_name} قريب (من بعد حوالي 30 دقيقة) على الساعة ${fm(x.m)}. عافاك كون حاضر. شكرا! ✂️`;
+  window.open(`https://wa.me/${phoneIntl(x.phone)}?text=${encodeURIComponent(t)}`, '_blank'); }
+async function walkin() { const v = A.set.services[$('#ws').value], m = +$('#wt').value; if (isNaN(m)) return alert('ما كاين حتى وقت خاوي');
+  const r = await adm('walkin', { d: A.d, m, dur: v.d, name: $('#wn').value.trim() || 'زبون', service: v.n, price: v.p });
+  if (r.err) alert('هاد الوقت ماشي خاوي'); A.tab = 'day'; load(); }
+async function block() { const m = $('#bt').value; await adm('block', { d: $('#bd').value, m: m === '' ? null : +m }); load(); }
+async function unblock(id) { await adm('unblock', { id }); load(); }
+async function save() {
+  const services = $('#sv').value.split('\n').map(l => l.split('|')).filter(p => p[0].trim()).map(p => ({ n: p[0].trim(), p: +p[1] || 0, d: +p[2] || 30 }));
+  const a = { name: $('#sn').value, wa: phoneIntl($('#sw').value), pin: $('#sp').value, slot: +$('#sl').value || 30, services };
+  await adm('save', a); if (a.pin) { PIN = a.pin; sessionStorage.pin = PIN; } A.set = await adm('settings'); alert('تحفظات ✅'); view(); }
+
+/* ---- Router: yoursite.com = clients, yoursite.com/#admin = barber ---- */
+location.hash === '#admin' ? (PIN ? enter() : login()) : client();
+</script></body></html>
